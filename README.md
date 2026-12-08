@@ -32,8 +32,9 @@ view(host, template, (root, signal) => {
 });
 ```
 
-On the same 250-task queue in Chrome, Contour ships **20× less JavaScript than React** and becomes usable **3.4×
-sooner**. [The benchmark](#benchmarks) shows the numbers, the method and how to reproduce them.
+On the same 250-task queue in Chrome, Contour puts **64× less framework code in the bundle than React**. The whole
+bundle, app included, is **20× smaller**. The queue mounts **4.3× faster**, is usable **3.4× sooner** and filters
+**6.2× faster**. [The benchmark](#benchmarks) shows the numbers, the method and how to reproduce them.
 
 <p align="center"><img src="media/benchmarks.svg" width="760" alt="JavaScript shipped, gzip: Contour 2,266 B, Svelte 13,878 B, React 46,347 B. Usable DOM in Chrome: Contour 2.75 ms, Svelte 5.10 ms, React 9.35 ms."></p>
 
@@ -100,14 +101,19 @@ The full receipt, including every sample, is [records/measurements.json](records
 
 ### What ships
 
-Each figure is the whole fixture bundle: the framework, the UI code and entry, the shared model and the shared
-driver.
+The first row is the framework alone: the framework code that ends up in the bundle after tree-shaking, before
+minification. The other rows are the whole fixture bundle: the framework, the UI code and entry, the shared model
+and the shared driver. Multipliers are against Contour.
 
 | | Contour | React | Svelte |
 | --- | ---: | ---: | ---: |
-| JavaScript, gzip | **2,266 B** | 46,347 B | 13,878 B |
-| JavaScript, brotli | **1,965 B** | 40,398 B | 12,582 B |
-| JavaScript, raw | **4,966 B** | 143,377 B | 35,354 B |
+| Framework code in the bundle | **3,128 B** | 200,408 B (64×) | 119,748 B (38×) |
+| Whole bundle, raw | **4,966 B** | 143,377 B (29×) | 35,354 B (7.1×) |
+| Whole bundle, gzip | **2,266 B** | 46,347 B (20×) | 13,878 B (6.1×) |
+| Whole bundle, brotli | **1,965 B** | 40,398 B (21×) | 12,582 B (6.4×) |
+
+The whole-bundle multipliers understate the difference between the frameworks. Every bundle carries the same
+queue app, model and driver, about 5.5 kB of source, and that is most of Contour's bundle.
 
 ### Contour itself
 
@@ -129,15 +135,20 @@ byte against that record.
 
 | Median | Contour | React | Svelte |
 | --- | ---: | ---: | ---: |
-| Usable DOM, from page start | **2.75 ms** | 9.35 ms | 5.10 ms |
-| Mount (250 rows in the DOM) | **1.10 ms** | 4.70 ms | 2.90 ms |
-| Second painted frame, from page start | **13.05 ms** | 28.75 ms | 15.05 ms |
-| Filter 250 rows → 25 and back | **0.15 ms** | 0.92 ms | 0.77 ms |
+| Usable DOM, from page start | **2.75 ms** | 9.35 ms (3.4×) | 5.10 ms (1.9×) |
+| Mount (250 rows in the DOM) | **1.10 ms** | 4.70 ms (4.3×) | 2.90 ms (2.6×) |
+| Second painted frame, from page start | **13.05 ms** | 28.75 ms (2.2×) | 15.05 ms (1.2×) |
+| Filter 250 rows → 25 and back | **0.15 ms** | 0.92 ms (6.2×) | 0.77 ms (5.2×) |
 | Toggle one row's status | **0.00 ms** | 0.10 ms | 0.00 ms |
-| Add a task through the form | **1.80 ms** | 1.95 ms | 1.80 ms |
-| Unmount | **0.30 ms** | 0.60 ms | 0.40 ms |
-| Main-thread CPU for all interactions | **4.58 ms** | 11.77 ms | 9.16 ms |
-| JS heap added over a blank page | **457 KB** | 1,117 KB | 834 KB |
+| Add a task through the form | **1.80 ms** | 1.95 ms (1.1×) | 1.80 ms (1.0×) |
+| Unmount | **0.30 ms** | 0.60 ms (2.0×) | 0.40 ms (1.3×) |
+| Main-thread CPU for all interactions | **4.58 ms** | 11.77 ms (2.6×) | 9.16 ms (2.0×) |
+| JS heap added over a blank page | **457 KB** | 1,117 KB (2.4×) | 834 KB (1.8×) |
+
+The multipliers are largest where the framework does the work (mount, filter) and near 1× where the browser does
+it: adding a task is mostly layout and paint, which cost the same in all three. Main-thread CPU counts that shared
+browser work and the test driver too, so it understates the framework's share. A single toggle is below Chrome's
+0.1 ms timer resolution.
 
 ### WebKit
 
