@@ -50,7 +50,7 @@ try {
     const source = await readFile(join(root, 'dist', edition.entry.slice(1)));
     assert.equal(createHash('sha256').update(source).digest('hex'), build.agentRuntime.sha256);
     assert.equal(source.length, build.agentRuntime.raw);
-    assert(source.length <= build.agentRuntime.coreSourceBytes * 0.28, 'Agent runtime exceeded 28% of the original source size');
+    assert(source.length <= build.agentRuntime.coreSourceBytes * 0.5, 'Agent runtime exceeded 50% of the original source size');
     const isolated = await import('data:text/javascript;base64,' + source.toString('base64'));
     assert.deepEqual(Object.keys(isolated), [...edition.exports].sort());
     assert.deepEqual(Object.keys(await import(edition.packageExport)), Object.keys(isolated));

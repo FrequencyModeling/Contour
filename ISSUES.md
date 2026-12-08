@@ -45,7 +45,7 @@ Agents write code for one runtime using the other's rules, and every fix has to 
 
 - [ ] Ownership is fixed at mount; moving a root under another view does not change its owner.
 - [ ] The ancestor walk does not cross shadow roots.
-- [ ] The agent runtime's size guard in `tools/verify.js` went from 26% to 28% of the core source to fit this fix.
+- [ ] The agent runtime's size guard in `tools/verify.js` went from 26% to 28% of the core source to fit this fix, then to 50% on 2026-12-08 after the list rewrite (the runtime is at 41%). The 50% is temporary: trim the runtime, then lower the guard again.
 - [ ] The starter brief does not describe descendants or the `owner` argument.
 
 ### Portability

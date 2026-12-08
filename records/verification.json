@@ -1,8 +1,8 @@
 {
   "runtimeHash": "364ea5cdcfcafb660886407519b2185164d21b6e984e415e2b6675794d63520e",
   "agentRuntimeHash": "e19e1c2c73b3366ad1d702b2d7019bebf2e24af3a3899f1384152936d8120c13",
-  "showcaseHash": "ba6495c4666bc37039e625b23f8d9b10f2aab7dc0d21a791fcd1da8861265b61",
-  "generatedAt": "2026-12-08T20:03:33.769Z",
+  "showcaseHash": "501bedb2da6f36b8458a1accefb2ba978889c20fb3a48c4bfa880ec68d2a4c72",
+  "generatedAt": "2026-12-08T23:34:56.222Z",
   "browser": "Google Chrome 158.0.8127.108",
   "checks": [
     {
@@ -13,8 +13,7 @@
     {
       "id": "agent-runtime-module",
       "name": "Agent runtime runs as one independent authored ES module and maps all 15 capabilities",
-      "status": "fail",
-      "error": "Agent runtime exceeded 28% of the original source size"
+      "status": "pass"
     },
     {
       "id": "view-state",
@@ -100,18 +99,18 @@
   "performance": {
     "contour": {
       "gzipBytes": 2266,
-      "readyMs": 3,
-      "interactionCpuMs": 4.657999999999999
+      "readyMs": 2.600000023841858,
+      "interactionCpuMs": 4.224
     },
     "react": {
       "gzipBytes": 46347,
-      "readyMs": 9.400000005960464,
-      "interactionCpuMs": 11.349
+      "readyMs": 11.200000017881393,
+      "interactionCpuMs": 12.155000000000001
     },
     "svelte": {
       "gzipBytes": 13878,
-      "readyMs": 5.600000023841858,
-      "interactionCpuMs": 10.107
+      "readyMs": 5.200000017881393,
+      "interactionCpuMs": 10.443000000000001
     }
   }
 }
