@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "framework": "Contour",
+  "authoring": "Implementations are written by agents. Humans specify intent and review demonstrated behavior.",
+  "entry": "/contour.js",
+  "qualification": "npm run qualify",
+  "agentRuntime": {
+    "packageExport": "contour",
+    "entry": "/src/index.js",
+    "reference": "/README.md",
+    "demo": "#agent-runtime",
+    "example": "/src/demo.js",
+    "exports": [
+      "view",
+      "state",
+      "form",
+      "list",
+      "load"
+    ],
+    "capabilities": [
+      {
+        "name": "Mount and dispose a view",
+        "approach": "Core · view creates an AbortSignal and stop ends the scope"
+      },
+      {
+        "name": "Component markup",
+        "approach": "Native · HTML template"
+      },
+      {
+        "name": "State and subscriptions",
+        "approach": "Core · state reads immediately and publishes the latest write per microtask"
+      },
+      {
+        "name": "Derived state and update scheduling",
+        "approach": "App-owned · derive in watch or at read time. Writes publish in a microtask"
+      },
+      {
+        "name": "Keyed lists",
+        "approach": "Core · list retains keyed rows and updates a single row by key"
+      },
+      {
+        "name": "Events and side-effect cleanup",
+        "approach": "Native · listener options and the view’s AbortSignal"
+      },
+      {
+        "name": "Form validation and async submission",
+        "approach": "Core · form uses native validation and one active submission"
+      },
+      {
+        "name": "Async data and stale requests",
+        "approach": "Core · load cancels superseded work and retains prior data"
+      },
+      {
+        "name": "Modal dialog and focus",
+        "approach": "Native · showModal, method=dialog, and browser focus restoration"
+      },
+      {
+        "name": "Context and dependency injection",
+        "approach": "App-owned · arguments and closures"
+      },
+      {
+        "name": "Routing and navigation",
+        "approach": "Native · links and browser history"
+      },
+      {
+        "name": "Server rendering and hydration",
+        "approach": "App-owned · server-supplied HTML and explicit view mounting"
+      },
+      {
+        "name": "Style encapsulation",
+        "approach": "App-owned · scoped selectors and stylesheets"
+      },
+      {
+        "name": "Animation and transitions",
+        "approach": "Native · CSS and Web Animations"
+      },
+      {
+        "name": "Error boundaries",
+        "approach": "App-owned · explicit setup, form, and resource error handling"
+      }
+    ]
+  },
+  "capabilities": [
+    { "export": "mountView", "source": "/legacy/view.js", "reference": "#api-view", "demo": "#composition", "check": "view-state" },
+    { "export": "createStore", "source": "/legacy/state.js", "reference": "#api-state", "demo": "#composition", "check": "view-state" },
+    { "export": "bindForm", "source": "/legacy/form.js", "reference": "#api-form", "demo": "#composition", "check": "form-compose" },
+    { "export": "keyedList", "source": "/legacy/keyed-list.js", "reference": "#api-list", "demo": "#keyed-demo", "check": "keyed-list" },
+    { "export": "createResource", "source": "/legacy/resource.js", "reference": "#api-resource", "demo": "#async-example", "check": "resource" },
+    { "export": "bindDialog", "source": "/legacy/dialog.js", "reference": "#api-dialog", "demo": "#async-example", "check": "dialog" }
+  ]
+}

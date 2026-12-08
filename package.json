@@ -1,0 +1,41 @@
+{
+  "name": "contour",
+  "version": "0.1.0",
+  "description": "Small browser-native framework for explicit state and targeted DOM updates",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "legacy",
+    "src/index.js",
+    "src/starter",
+    "slice/index.js",
+    "slice/README.md",
+    "tools/agent-starter.js"
+  ],
+  "bin": {
+    "contour-agent-starter": "./tools/agent-starter.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./legacy/index.js",
+    "./slice": "./slice/index.js"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "verify": "node tools/verify.js",
+    "qualify": "npm run build && npm run verify",
+    "bench": "node tools/benchmark.js",
+    "bench:queue": "node experiments/queue-rendering/bench.js",
+    "start": "node tools/serve.js",
+    "agent:starter": "node tools/agent-starter.js",
+    "test:slice": "node slice/run.js"
+  },
+  "devDependencies": {
+    "prismjs": "1.30.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "svelte": "5.57.2",
+    "vite": "8.3.4"
+  }
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contour Workspace</title>
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./guide.css">
+  <script type="module" src="./workspace.js"></script>
+  <script type="module" src="./framework.js"></script>
+  <script type="module" src="./examples.js"></script>
+  <script type="module" src="./async-demo.js"></script>
+  <script type="module" src="./src/demo.js"></script>
+</head>
+<body class="contour-guide">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-bar" id="top">
+    <div class="site-bar-inner">
+      <a class="wordmark" href="#top" aria-label="Contour home"><span aria-hidden="true"></span>Contour</a>
+      <nav aria-label="Workspace links">
+        <a href="#composition">Live examples</a>
+        <a href="./viewer/">Viewer</a>
+        <a href="#benchmarks">Benchmarks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="guide-main">
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <div>
+        <h1 id="guide-title">Contour</h1>
+        <p>A small framework for views built with browser templates, explicit state, and targeted DOM updates.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#composition">Try the framework <span aria-hidden="true">↓</span></a>
+          <a href="#api">Read the API</a>
+        </div>
+      </div>
+      <div class="hero-map" aria-labelledby="guide-map-title">
+        <h2 id="guide-map-title">Inside a Contour view</h2>
+        <dl>
+          <div><dt><code>mountView</code></dt><dd>Establish the view and its lifetime</dd></div>
+          <div><dt><code>createStore</code></dt><dd>Publish explicit state changes</dd></div>
+          <div><dt><code>bindForm</code></dt><dd>Submit native forms with feedback</dd></div>
+          <div><dt><code>keyedList</code></dt><dd>Reuse and patch existing DOM nodes</dd></div>
+          <div><dt><code>createResource</code></dt><dd>Observe loading and settle async work</dd></div>
+          <div><dt><code>bindDialog</code></dt><dd>Manage a native modal and return focus</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="guide-layout">
+      <aside class="guide-rail">
+        <nav aria-label="On this page">
+          <a href="#components">Components</a>
+          <a href="#verification">Build verification</a>
+          <a href="#composition">Composition demo</a>
+          <a href="#keyed-demo">Keyed list demo</a>
+          <a href="#async-example">Resource and dialog demo</a>
+          <a href="#api">API reference</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#agent-runtime">Agent runtime</a>
+          <a href="#parity">Capability comparison</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#queue-rendering">Queue rendering</a>
+          <a href="#optimizations">Optimizations</a>
+          <a href="#exclusions">Exclusions</a>
+        </nav>
+      </aside>
+
+      <div class="guide-content">
+
+        <section id="components" aria-labelledby="components-title">
+          <h2 id="components-title">Framework components</h2>
+          <p class="section-intro">Import individual modules or compose a complete view with its own state, data loading, forms, lists, and dialogs.</p>
+          <p class="runtime-footprint">Full runtime <output id="runtime-size">Loading size…</output></p>
+          <div class="guide-components">
+            <article>
+              <h3>Views</h3>
+              <p>Clone an HTML template, look up nodes within that instance, and register listeners and cleanup for its lifetime.</p>
+              <a href="#api-view"><code>mountView</code> <span aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <h3>State</h3>
+              <p>Read a current snapshot, set the next state, and subscribe the parts of a view that use that data.</p>
+              <a href="#api-state"><code>createStore</code> <span aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <h3>Forms</h3>
+              <p>Read native form fields, run one asynchronous submission at a time, and expose pending, success, and error feedback.</p>
+              <a href="#api-form"><code>bindForm</code> <span aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <h3>Keyed lists</h3>
+              <p>Keep row identity through reordered data and filters. Patch changed items and release removed keys.</p>
+              <a href="#api-list"><code>keyedList</code> <span aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <h3>Resources</h3>
+              <p>Track requests as idle, loading, successful, or failed. A new load cancels its predecessor and ignores stale results.</p>
+              <a href="#api-resource"><code>createResource</code> <span aria-hidden="true">→</span></a>
+            </article>
+            <article>
+              <h3>Dialogs</h3>
+              <p>Open a native modal, observe its dismissal, and send focus back to the control that launched it.</p>
+              <a href="#api-dialog"><code>bindDialog</code> <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </section>
+
+        <section id="verification" aria-labelledby="verification-title">
+          <div class="section-head">
+            <div>
+              <h2 id="verification-title">Build verification</h2>
+              <p class="section-intro">Review evidence for the runtime build and its tests. Performance measurements for the keyed-list fixture are in <a href="#benchmarks">Benchmarks</a>.</p>
+            </div>
+            <a href="./verification.json">View verification report <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="verification-panel">
+            <p id="verification-summary" role="status">Loading build and test evidence…</p>
+            <ul id="verification-checks" aria-label="Build and test check results"></ul>
+          </div>
+          <p>Agents write and verify the implementation. Humans specify the behavior and review the result. <a href="./contract.json">Machine-readable framework contract</a></p>
+        </section>
+
+        <section id="composition" aria-labelledby="composition-title">
+          <div class="section-head">
+            <div>
+              <h2 id="composition-title">Composition demo</h2>
+              <p class="section-intro">Add a task, change its status, then dispose and remount the view. Follow how the form, store, keyed list, and view lifecycle work together.</p>
+            </div>
+            <a href="./examples.js">Read the demo source</a>
+          </div>
+          <div class="lab-stage">
+            <div id="component-demo" aria-label="Interactive Contour composition"></div>
+            <noscript>The composition demo requires JavaScript.</noscript>
+          </div>
+        </section>
+
+        <section id="keyed-demo" aria-labelledby="example-title">
+          <h2 id="example-title">Keyed list demo</h2>
+          <p class="section-intro">The node IDs identify DOM elements. Filter and restore the list to watch the original IDs come back. Toggle a task to patch a single row.</p>
+          <div class="demo">
+            <div class="demo-controls">
+              <button type="button" id="demo-filter" aria-pressed="false">Filter to first task</button>
+              <button type="button" id="demo-reorder">Reverse order</button>
+              <button type="button" id="demo-toggle">Toggle first visible task</button>
+              <button type="button" id="demo-clear">Clear and remount</button>
+            </div>
+            <ol id="demo-items" aria-label="Demo tasks"></ol>
+            <output id="demo-report" aria-live="polite"></output>
+          </div>
+        </section>
+
+        <section id="async-example" aria-labelledby="async-title">
+          <div class="section-head">
+            <div>
+              <h2 id="async-title">Resources and dialogs</h2>
+              <p class="section-intro">Run the request race to see which response is used. Try a failed load and retry it. Then open the record details and close them with the Close button or Escape to see focus return.</p>
+            </div>
+            <a href="./async-demo.js">Read the demo source</a>
+          </div>
+          <div class="lab-stage">
+            <div id="async-demo" role="region" aria-label="Interactive resource and dialog demo"></div>
+            <noscript>The resource and dialog demo requires JavaScript.</noscript>
+          </div>
+        </section>
+
+        <section id="api" aria-labelledby="api-title">
+          <h2 id="api-title">API reference</h2>
+          <p><a href="./contour.js" download>Download the ES module</a></p>
+          <details class="guide-snippet">
+            <summary>Example mounting and disposing a view</summary>
+            <pre><code>import { mountView } from './legacy/view.js';
+import { createStore } from './legacy/state.js';
+
+const count = createStore(0);
+const view = mountView(container, template, ({ find, listen, cleanup }) =&gt; {
+  const value = find('output');
+  cleanup(count.subscribe(next =&gt; {
+    value.textContent = String(next);
+  }, { immediate: true }));
+  listen(find('button'), 'click', () =&gt; count.set(previous =&gt; previous + 1));
+});
+
+// When the view leaves the page:
+view.dispose();</code></pre>
+          </details>
+          <div class="guide-reference">
+            <article id="api-view">
+              <h3><code>mountView(parent, template, setup)</code></h3>
+              <p><code>setup</code> receives the root, scoped lookup, event registration, and cleanup helpers. Dispose the instance when it leaves the page.</p>
+              <a href="./legacy/view.js">View module source</a>
+            </article>
+            <article id="api-state">
+              <h3><code>createStore(initial)</code></h3>
+              <p><code>get()</code> reads the current state. <code>set(next)</code> accepts a value or an updater. <code>subscribe(listener, { immediate })</code> returns a cleanup function. Writes are published once per microtask: each listener receives the latest value and the value it last received.</p>
+              <a href="./legacy/state.js">State module source</a>
+            </article>
+            <article id="api-form">
+              <h3><code>bindForm(form, { read, submit, report })</code></h3>
+              <p>Convert <code>FormData</code> in <code>read</code>, perform the submission with its abort signal, and handle pending, success, or error in <code>report</code>. The returned binding exposes <code>pending</code> and <code>dispose()</code>.</p>
+              <a href="./legacy/form.js">Form module source</a>
+            </article>
+            <article id="api-list">
+              <h3><code>keyedList(parent, { key, create, patch })</code></h3>
+              <p>Use a dedicated container and unique, stable keys. Each row has an explicit creation and patch function.</p>
+              <dl>
+                <div><dt><code>render(visible, collection)</code></dt><dd>Reconcile the visible order. Pass the full collection to retain filtered nodes.</dd></div>
+                <div><dt><code>update(item)</code></dt><dd>Patch a cached row by key with a new item object.</dd></div>
+                <div><dt><code>clear()</code></dt><dd>Clear the list and release retained nodes.</dd></div>
+              </dl>
+              <a href="./legacy/keyed-list.js">Keyed list source</a>
+            </article>
+            <article id="api-resource">
+              <h3><code>createResource(load)</code></h3>
+              <p>Read the current status with <code>get()</code> or observe changes with <code>subscribe(listener)</code>. Call <code>load(input)</code> to invoke the loader with <code>input</code> and an abort signal. Call <code>dispose()</code> to abort active work and clear subscriptions.</p>
+              <a href="./legacy/resource.js">Resource module source</a>
+            </article>
+            <article id="api-dialog">
+              <h3><code>bindDialog(dialog, { onClose })</code></h3>
+              <p>Call <code>open(trigger)</code> to show a native modal and remember the supplied control for focus restoration. Use <code>close(value)</code> to dismiss it with an optional return value. The binding exposes <code>opened</code> and <code>dispose()</code>.</p>
+              <a href="./legacy/dialog.js">Dialog module source</a>
+            </article>
+          </div>
+        </section>
+
+        <section id="integrations" aria-labelledby="integrations-title">
+          <h2 id="integrations-title">Integrations</h2>
+          <div class="guide-integrations">
+            <article>
+              <h3>Browser fixtures</h3>
+              <p>Open the same queue in each implementation to inspect the view and its behavior.</p>
+              <nav aria-label="Open a benchmark fixture">
+                <a href="./fixtures/?engine=contour">Contour</a>
+                <a href="./fixtures/?engine=react">React</a>
+                <a href="./fixtures/?engine=svelte">Svelte</a>
+              </nav>
+            </article>
+          </div>
+        </section>
+
+        <section id="agent-runtime" aria-labelledby="agent-runtime-title">
+          <h2 id="agent-runtime-title">Agent runtime</h2>
+          <p class="section-intro">An HTML template and one AbortSignal define the view’s lifetime. Import <code>view</code>, <code>state</code>, <code>form</code>, <code>list</code>, and <code>load</code>. Use the browser’s native dialogs and events directly.</p>
+          <p><output id="agent-runtime-size">Measuring authored source…</output></p>
+          <div class="data-panel">
+            <h3>Task queue</h3>
+            <div id="agent-runtime-demo"></div>
+            <p><a href="./viewer/#file=src%2Findex.js">Full runtime source</a> · <a href="./viewer/#file=src%2Fdemo.js">Queue source</a> · <a href="./viewer/#file=README.md">Authoring reference</a> · <a href="#parity">All 15 capabilities</a></p>
+            <p><a href="./agent-starter/">Run the isolated starter</a> · <a href="./viewer/#file=src%2Fstarter%2FAGENTS.md">Copy the agent brief</a> · <a href="./viewer/#file=src%2Fstarter%2Fapp.js">Read the starter app</a></p>
+          </div>
+        </section>
+        <section id="parity" aria-labelledby="parity-title">
+          <h2 id="parity-title">Capability comparison</h2>
+          <p class="section-intro">Compare how Contour, its agent runtime, React, and Svelte provide each capability.</p>
+          <dl class="parity-key">
+            <div><dt>Core</dt><dd>Included in the framework runtime.</dd></div>
+            <div><dt>Native</dt><dd>Provided by the browser.</dd></div>
+            <div><dt>Ecosystem</dt><dd>Provided through an adjacent package or tool.</dd></div>
+            <div><dt>App-owned</dt><dd>Implemented by the application.</dd></div>
+          </dl>
+          <p id="parity-status" role="status">Loading capability comparison…</p>
+          <div class="data-panel parity-panel">
+            <div class="table-scroll" tabindex="0" aria-labelledby="parity-title">
+              <table id="parity-table" aria-labelledby="parity-title"></table>
+            </div>
+          </div>
+          <p>Full references · <a href="https://react.dev/reference/react">React</a> · <a href="https://react.dev/reference/react-dom">React DOM</a> · <a href="https://svelte.dev/docs/svelte/overview">Svelte</a> · <a href="https://svelte.dev/docs/kit/introduction">SvelteKit</a></p>
+        </section>
+
+        <section id="benchmarks" aria-labelledby="benchmarks-title">
+          <div class="section-head">
+            <div>
+              <h2 id="benchmarks-title">Benchmarks</h2>
+              <p class="section-intro">The same 250-row queue measured in Contour, React, and Svelte. These measurements cover the keyed-list fixture. Components shows the full runtime size, and Build verification records test outcomes.</p>
+            </div>
+            <a href="./measurements.json">Download run data</a>
+          </div>
+          <p id="run" role="status">Loading measurements…</p>
+          <section class="data-panel" aria-labelledby="size-title">
+            <h3 id="size-title">Delivered JavaScript</h3>
+            <p>Production output for each fixture, including its shared benchmark driver.</p>
+            <div class="table-scroll" tabindex="0" aria-labelledby="size-title"><table id="size" aria-labelledby="size-title"></table></div>
+          </section>
+          <section class="data-panel" aria-labelledby="time-title">
+            <div class="section-head">
+              <h3 id="time-title">Time and memory by operation</h3>
+              <label>Browser <select id="browser"></select></label>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-labelledby="time-title"><table id="time" aria-labelledby="time-title"></table></div>
+            <p id="memory"></p>
+          </section>
+          <section class="data-panel" aria-labelledby="parts-title">
+            <h3 id="parts-title">JavaScript build breakdown</h3>
+            <p>Rendered module sizes before final minification. Delivered totals use the minified output.</p>
+            <div class="table-scroll" tabindex="0" aria-labelledby="parts-title"><table id="parts" aria-labelledby="parts-title"></table></div>
+          </section>
+        </section>
+
+        <section id="queue-rendering" aria-labelledby="queue-rendering-title">
+          <div class="section-head">
+            <div>
+              <h2 id="queue-rendering-title">Queue rendering</h2>
+              <p class="section-intro">Compare list reconciliation, targeted updates, and direct DOM patches on the same campaign queue.</p>
+            </div>
+            <a href="./queue-rendering/measurements.json">Download run data</a>
+          </div>
+          <div class="data-panel">
+            <p id="queue-rendering-status" role="status">Loading measurements…</p>
+            <div class="table-scroll" tabindex="0" aria-labelledby="queue-rendering-title">
+              <table id="queue-rendering-table" aria-labelledby="queue-rendering-title"></table>
+            </div>
+            <p>Targeted update uses <code>render.update(item)</code> for status changes. Direct also keeps filtered rows hidden in place and assumes the queue only appends tasks.</p>
+            <p><a href="./viewer/#file=experiments%2Fqueue-rendering%2Fdirect.js">Direct renderer source</a> · <a href="./viewer/#file=experiments%2Fqueue-rendering%2Ftargeted.js">Targeted renderer source</a> · <a href="./viewer/#file=experiments%2Fqueue-rendering%2FREADME.md">Benchmark method</a></p>
+          </div>
+        </section>
+
+        <section id="optimizations" aria-labelledby="optimizations-title">
+          <h2 id="optimizations-title">Optimizations</h2>
+          <p class="section-intro">The 250-row queue shipped 1.80 KiB of JavaScript gzip and reached usable DOM in a median 3.70 ms across six Chrome runs on one Mac. The full six-export runtime is measured separately. <a href="#benchmarks">See the fixture measurements</a>.</p>
+          <dl class="data-panel decision-list">
+            <div><dt>Clone native templates</dt><dd>Parse the HTML template once, clone it for each view or row, and keep direct references to the nodes the view updates. <a href="./viewer/#file=fixtures%2Fcontour.js">Queue source</a></dd></div>
+            <div><dt>Retain rows by key</dt><dd>When a filter hides a row, keep its node available while its key remains in the backing collection. Restore the same node and release it when its key is deleted. This trades memory for faster filter restores. <a href="#api-list">Keyed list</a></dd></div>
+            <div><dt>Patch only changed nodes</dt><dd>A task toggle updates one row. The patch checks text and attributes before writing, and a single delegated click handler serves the list. <a href="./viewer/#file=fixtures%2Fcontour.js">Queue source</a></dd></div>
+            <div><dt>Use browser controls and lifetimes</dt><dd>Forms use native validation and FormData. Dialogs use the browser’s modal and focus behavior. Cleanup detaches view listeners, and resources abort work when a newer request supersedes it. <a href="#async-example">Resource and dialog demo</a></dd></div>
+            <div><dt>Keep runtime and tooling separate</dt><dd>Contour ships six runtime primitives with zero runtime dependencies. The benchmark frameworks and the source highlighter run as build or workbench tooling. <a href="#components">Runtime components</a></dd></div>
+          </dl>
+        </section>
+
+        <section id="exclusions" aria-labelledby="exclusions-title">
+          <h2 id="exclusions-title">Exclusions</h2>
+          <p class="section-intro">These decisions define the current runtime. A workflow that needs one of these capabilities can bring its own implementation or justify a shared one.</p>
+          <dl class="data-panel decision-list">
+            <div><dt>Virtual DOM and JSX or template compiler</dt><dd>HTML templates, scoped queries, and keyed DOM updates cover the current views with standard browser primitives.</dd></div>
+            <div><dt>Fine-grained reactive graph and scheduler</dt><dd>Explicit state, one publication per microtask, and app-owned derivation make the order of updates easy to follow and test.</dd></div>
+            <div><dt>Context and dependency injection</dt><dd>Views receive their dependencies through arguments and closures. The caller controls scope and lifetime.</dd></div>
+            <div><dt>Router and server framework</dt><dd>Links and browser history handle navigation. The host serves pages and owns its API and route contracts.</dd></div>
+            <div><dt>Server rendering and hydration protocol</dt><dd>Hosts can send static or server-generated HTML. Contour mounts interactive views through explicit entry points.</dd></div>
+            <div><dt>Scoped CSS and transition engine</dt><dd>Styles stay in app-owned stylesheets. CSS and Web Animations handle transitions where a view needs them.</dd></div>
+            <div><dt>Component error boundaries</dt><dd>Forms and resources expose explicit error states. The app decides what to recover, preserve, or report for each interaction.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+  <template id="agent-runtime-queue">
+    <div>
+      <form class="agent-intake-form">
+        <label>Task title <input name="task" required></label>
+        <button type="submit">Add task</button>
+      </form>
+      <p><label><input type="checkbox" name="open"> Show open tasks</label> · <output></output></p>
+      <ul aria-label="Tasks"></ul>
+      <template><li><button type="button" data-toggle></button> <button type="button" data-details>Details</button></li></template>
+      <dialog aria-label="Task details">
+        <h3 data-task-detail></h3>
+        <form method="dialog"><button autofocus>Done</button></form>
+      </dialog>
+    </div>
+  </template>
+  <template id="demo-row">
+    <li><strong></strong><span class="demo-state"></span><code class="demo-node"></code></li>
+  </template>
+</body>
+</html>

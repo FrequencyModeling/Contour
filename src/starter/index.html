@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task intake · Contour Agent Starter</title>
+<style>
+  /* hidden always hides, even where a rule sets display */
+  [hidden] { display: none !important; }
+  body { font: 1rem/1.5 system-ui, sans-serif; margin: 3rem auto; padding: 0 1rem; max-width: 38rem; color: #183126; background: #f4f6ef; }
+  form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+  input, button { font: inherit; padding: .35rem .55rem; }
+  output { display: block; margin-top: 1rem; }
+</style>
+<main id="app"></main>
+<template id="intake">
+  <section>
+    <h1>Task intake</h1>
+    <form>
+      <label>Task title <input name="title" required></label>
+      <button>Add task</button>
+    </form>
+    <output aria-live="polite"></output>
+    <ul aria-label="Tasks"></ul>
+  </section>
+</template>
+<script type="module" src="./app.js"></script>
+</html>

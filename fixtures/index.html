@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contour Workspace · Queue fixture</title>
+  <link rel="stylesheet" href="../workspace.css">
+  <script>window.fixtureStart = performance.now();</script>
+</head>
+<body class="fixture">
+  <main>
+    <p><a href="../">Contour Workspace</a></p>
+    <h1>Queue fixture</h1>
+    <div id="app"></div>
+    <p id="fixture-error" role="alert"></p>
+  </main>
+  <script type="module">
+    const engine = new URLSearchParams(location.search).get('engine') || 'contour';
+    if (['contour', 'react', 'svelte'].includes(engine)) {
+      window.fixture = import('./' + engine + '.js').then(module => module.ready);
+      window.fixture.catch(error => document.querySelector('#fixture-error').textContent = String(error));
+    } else if (engine !== 'blank') {
+      document.querySelector('#fixture-error').textContent = 'Unknown implementation.';
+    }
+  </script>
+</body>
+</html>

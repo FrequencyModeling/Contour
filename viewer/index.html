@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contour Source</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#code-view">Skip to source code</a>
+  <header class="source-mast">
+    <div class="source-shell">
+      <a class="source-mark" href="../"><span aria-hidden="true"></span>Contour</a>
+      <a class="guide-link" href="../">Framework guide <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="source-shell">
+    <header class="source-intro">
+      <h1>Source explorer</h1>
+      <p>Browse the Contour runtime, examples, fixtures, and build tools. Select a file to read its source or copy a link to it.</p>
+    </header>
+    <div class="source-layout">
+      <aside class="source-sidebar" aria-labelledby="files-heading">
+        <h2 id="files-heading">Files</h2>
+        <label for="file-search">Find a file</label>
+        <input id="file-search" type="search" placeholder="Name or path" autocomplete="off" spellcheck="false" disabled>
+        <p id="file-count" role="status">Loading file index…</p>
+        <nav id="file-tree" aria-label="Source files"></nav>
+      </aside>
+      <section id="code-view" class="source-view" aria-labelledby="file-heading">
+        <header class="source-toolbar">
+          <div class="file-info">
+            <h2 id="file-heading">Select a file</h2>
+            <p id="file-metadata"></p>
+          </div>
+          <div class="source-actions">
+            <input id="code-search" type="search" placeholder="Find in file" aria-label="Find in this file" autocomplete="off" spellcheck="false">
+            <output id="code-matches"></output>
+            <label class="line-toggle"><input id="line-toggle" type="checkbox" checked> Line numbers</label>
+            <button id="copy-source" type="button" disabled>Copy code</button>
+            <button id="copy-link" type="button" disabled>Copy link</button>
+            <a id="download-source" download aria-disabled="true">Download</a>
+          </div>
+          <p id="source-status" class="source-status" role="status">Loading source…</p>
+        </header>
+        <div id="code-scroll" class="code-scroll" tabindex="0" aria-label="Source code">
+          <pre id="source-code"><code></code></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
